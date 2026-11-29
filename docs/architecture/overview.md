@@ -23,6 +23,8 @@ Repository <-> Service <-> UI
 
 - `home_finances/budget/get` returns the budget, the calculation, the viewer and the currency. Open to all users.
 - Setup commands (people, categories, settings) are admin only.
+- Item commands are open to all users. The item service checks the viewer permission on the stored and the new item.
+- Item messages use `item_type`, since `type` is the websocket command.
 - Schemas use `probatio`, like HA core.
 
 ## Rules

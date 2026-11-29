@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .core.item_service import ItemService
 from .core.setup_service import SetupService
 from .store import FinancesStore
 
@@ -12,3 +13,4 @@ from .store import FinancesStore
 class HomeFinancesRuntime:
     store: FinancesStore
     setup: SetupService
+    items: ItemService

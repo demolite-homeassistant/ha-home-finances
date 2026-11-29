@@ -8,6 +8,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
 from .const import DOMAIN
+from .core.item_service import ItemService
 from .core.setup_service import SetupService
 from .panel import async_register_panel, async_unregister_panel
 from .runtime import HomeFinancesRuntime
@@ -33,7 +34,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: HomeFinancesConfigEntry)
     """
     store = FinancesStore(hass)
     await store.async_load()
-    entry.runtime_data = HomeFinancesRuntime(store, SetupService(store))
+    entry.runtime_data = HomeFinancesRuntime(store, SetupService(store), ItemService(store))
 
     await async_register_panel(hass)
     return True

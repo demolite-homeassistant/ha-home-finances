@@ -15,6 +15,8 @@ from homeassistant.core import HomeAssistant
 from .const import DOMAIN
 from .core.calculation import calculate_budget
 from .core.errors import HomeFinancesError
+from .core.item_service import ItemDraft
+from .core.models import Divider, ItemType
 from .core.permissions import Viewer
 from .runtime import HomeFinancesRuntime
 
@@ -47,6 +49,16 @@ def _decimal(value: Any) -> Decimal:
 _PERSON_ID = {vol.Required("person_id"): str}
 _CATEGORY_ID = {vol.Required("category_id"): str}
 _CATEGORY_NAME = {vol.Required("name"): str}
+_ITEM_ID = {vol.Required("item_id"): str}
+_ITEM_FIELDS = {
+    vol.Required("item_type"): vol.Coerce(ItemType),
+    vol.Required("name"): str,
+    vol.Required("amount"): _decimal,
+    vol.Required("divider"): vol.Coerce(Divider),
+    vol.Optional("category_id"): vol.Any(str, None),
+    vol.Optional("person_id"): vol.Any(str, None),
+    vol.Optional("note", default=""): str,
+}
 _SETTINGS_FIELDS = {
     vol.Required("rounding_step"): _decimal,
     vol.Optional("offsets", default=dict): {str: _decimal},
@@ -188,6 +200,48 @@ async def _update_settings(request: _Request) -> None:
     await request.runtime.setup.async_update_settings(msg["rounding_step"], msg["offsets"])
 
 
+def _item_draft(msg: dict[str, Any]) -> ItemDraft:
+    """
+    Build an item draft from the validated message.
+    """
+    return ItemDraft(
+        type=msg["item_type"],
+        name=msg["name"],
+        amount=msg["amount"],
+        divider=msg["divider"],
+        category_id=msg.get("category_id"),
+        person_id=msg.get("person_id"),
+        note=msg["note"],
+    )
+
+
+@_command("items/create", _ITEM_FIELDS, admin_only=False)
+async def _create_item(request: _Request) -> dict[str, Any]:
+    """
+    Create an item the viewer is allowed to edit.
+    """
+    item = await request.runtime.items.async_create_item(_viewer(request), _item_draft(request.msg))
+    return item.to_dict()
+
+
+@_command("items/update", {**_ITEM_ID, **_ITEM_FIELDS}, admin_only=False)
+async def _update_item(request: _Request) -> dict[str, Any]:
+    """
+    Replace an item the viewer is allowed to edit.
+    """
+    msg = request.msg
+    item = await request.runtime.items.async_update_item(_viewer(request), msg["item_id"], _item_draft(msg))
+    return item.to_dict()
+
+
+@_command("items/delete", _ITEM_ID, admin_only=False)
+async def _delete_item(request: _Request) -> None:
+    """
+    Delete an item the viewer is allowed to edit.
+    """
+    await request.runtime.items.async_delete_item(_viewer(request), request.msg["item_id"])
+
+
 _COMMANDS = [
     _get_budget,
     _create_person,
@@ -196,4 +250,7 @@ _COMMANDS = [
     _update_category,
     _delete_category,
     _update_settings,
+    _create_item,
+    _update_item,
+    _delete_item,
 ]

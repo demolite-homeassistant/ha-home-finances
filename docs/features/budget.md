@@ -30,6 +30,8 @@ Fields of every item:
 - category (required on create; an item whose category was deleted can stay without one)
 - note (optional)
 
+The type of an item cannot be changed after creation.
+
 ## Dividers
 
 Amounts are converted to a monthly amount.

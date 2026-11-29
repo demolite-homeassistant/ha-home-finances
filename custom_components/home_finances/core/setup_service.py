@@ -2,14 +2,12 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
 from dataclasses import replace
 from decimal import Decimal
-from uuid import uuid4
 
 from .errors import NotFoundError
-from .models import Budget, Category, Person, Settings
-from .repository import BudgetRepository
+from .models import Category, Person, Settings
+from .service_base import ServiceBase
 from .validation import (
     validate_category_name,
     validate_category_removal,
@@ -20,22 +18,7 @@ from .validation import (
 )
 
 
-def new_id() -> str:
-    """
-    Return a new random id.
-    """
-    return uuid4().hex
-
-
-class SetupService:
-    def __init__(self, repository: BudgetRepository, id_factory: Callable[[], str] = new_id) -> None:
-        self._repository = repository
-        self._new_id = id_factory
-
-    @property
-    def budget(self) -> Budget:
-        return self._repository.budget
-
+class SetupService(ServiceBase):
     async def async_add_person(self, entity_id: str) -> Person:
         """
         Add a budget person linked to the HA person entity.
@@ -102,24 +85,6 @@ class SetupService:
         self.budget.people[:] = people
         self.budget.settings = Settings(rounding_step)
         await self._repository.async_save()
-
-    def _get_person(self, person_id: str) -> Person:
-        """
-        Return the person or raise when it does not exist.
-        """
-        person = self.budget.find_person(person_id)
-        if person is None:
-            raise NotFoundError("Person not found.")
-        return person
-
-    def _get_category(self, category_id: str) -> Category:
-        """
-        Return the category or raise when it does not exist.
-        """
-        category = self.budget.find_category(category_id)
-        if category is None:
-            raise NotFoundError("Category not found.")
-        return category
 
     @staticmethod
     def _with_offset(person: Person, offsets: dict[str, Decimal]) -> Person:

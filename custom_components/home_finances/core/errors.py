@@ -4,6 +4,7 @@ from __future__ import annotations
 
 ERROR_INVALID = "invalid"
 ERROR_NOT_FOUND = "not_found"
+ERROR_FORBIDDEN = "forbidden"
 
 
 class HomeFinancesError(Exception):
@@ -21,3 +22,8 @@ class ValidationError(HomeFinancesError):
 class NotFoundError(HomeFinancesError):
     def __init__(self, message: str) -> None:
         super().__init__(ERROR_NOT_FOUND, message)
+
+
+class ForbiddenError(HomeFinancesError):
+    def __init__(self, message: str) -> None:
+        super().__init__(ERROR_FORBIDDEN, message)
