@@ -95,6 +95,10 @@ If total monthly is 0, shared spending is split equally and the panel shows a wa
 
 - Sidebar entry "Home Finances", icon `mdi:cash-multiple`, visible to all users.
 - Tabs: Overview, Items, Setup. Setup is visible to admins only.
+- Overview opens first. It shows the calculation rows with one column per person. Household rows span all columns.
+  - Buffer is shown in its own card.
+  - Negative remaining and % income are shown in red.
+  - A notice is shown for equal split, or for a share outside 0% to 100%.
 - Items has one card per person (income and solo expenses) and one card for shared expenses.
   - Columns: name, category, amount with divider, monthly amount, note.
   - Sorted by monthly amount, highest first.

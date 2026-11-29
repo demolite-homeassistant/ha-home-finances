@@ -258,6 +258,21 @@ export const STYLES = `
     font-size: 16px;
     font-weight: 500;
   }
+  table.overview th {
+    font-weight: 400;
+  }
+  table.overview th:first-child {
+    color: var(--secondary-text-color);
+  }
+  .negative {
+    color: var(--error-color);
+  }
+  .number .person {
+    justify-content: flex-end;
+  }
+  .card-header .value {
+    margin-top: 0;
+  }
   .person {
     display: flex;
     align-items: center;

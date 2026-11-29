@@ -2,6 +2,7 @@ import { HomeFinancesApi } from "./api.js";
 import { openConfirmDialog, openFormDialog } from "./dialogs.js";
 import { escapeHtml, normalizeDecimal } from "./html.js";
 import { dialogTitle, itemFields, itemPayload, renderItemsTab } from "./items.js";
+import { renderOverviewTab } from "./overview.js";
 import { availablePersonEntities, personInfo } from "./people.js";
 import { categoryUsage, offsetSum, personItemCount, renderOffsetSum, renderSetup } from "./setup.js";
 import { STYLES } from "./styles.js";
@@ -90,7 +91,7 @@ class HomeFinancesPanel extends HTMLElement {
    * Render the content of the active tab.
    */
   #renderActiveTab() {
-    const { budget, currency, viewer } = this.#data;
+    const { budget, result, currency, viewer } = this.#data;
     if (this.#activeTab === "setup") {
       return renderSetup(budget, this.#hass.states, currency);
     }
@@ -101,7 +102,7 @@ class HomeFinancesPanel extends HTMLElement {
     if (this.#activeTab === "items") {
       return renderItemsTab({ budget, viewer, currency, states: this.#hass.states });
     }
-    return `<div class="card narrow empty">This page is added in a later version.</div>`;
+    return renderOverviewTab({ budget, result, currency, states: this.#hass.states });
   }
 
   /**

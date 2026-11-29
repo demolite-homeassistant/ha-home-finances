@@ -1,7 +1,7 @@
 """Constants for the Home Finances integration."""
 
 DOMAIN = "home_finances"
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 
 STORAGE_KEY = DOMAIN
 STORAGE_VERSION = 1
