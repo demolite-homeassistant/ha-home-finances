@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from decimal import ROUND_CEILING, ROUND_HALF_UP, Decimal
+from typing import Any
 
 from .models import Budget, Item, ItemType, Person
 
@@ -35,6 +36,12 @@ class BudgetResult:
     equal_split: bool
     share_out_of_range: bool
     people: list[PersonResult]
+
+    def to_dict(self) -> dict[str, Any]:
+        """
+        Serialize the result with amounts and percentages as strings.
+        """
+        return _decimals_to_strings(asdict(self))
 
 
 @dataclass(frozen=True)
@@ -199,3 +206,16 @@ def _to_percent(fraction: Decimal) -> Decimal:
     Convert a fraction into a percentage with 2 decimals.
     """
     return to_cents(fraction * _HUNDRED)
+
+
+def _decimals_to_strings(value: Any) -> Any:
+    """
+    Replace all Decimal values in nested dicts and lists by strings.
+    """
+    if isinstance(value, Decimal):
+        return str(value)
+    if isinstance(value, dict):
+        return {key: _decimals_to_strings(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_decimals_to_strings(item) for item in value]
+    return value

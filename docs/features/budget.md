@@ -9,6 +9,8 @@ No history. The budget is edited when things change.
 - Any number of people, at least one.
 - Admins add and remove people.
 - If the HA person is deleted, the budget person and its data stay. The panel marks the person as missing. An admin can delete them.
+- Removing a budget person also removes their income and solo expenses.
+- A HA user is linked to a budget person through the user of the HA person entity.
 
 ## Items
 

@@ -19,6 +19,12 @@ Repository <-> Service <-> UI
 - Weighted amounts use the exact share and are rounded up to the rounding step.
 - Percentages and offsets use 2 decimals.
 
+## Websocket API
+
+- `home_finances/budget/get` returns the budget, the calculation, the viewer and the currency. Open to all users.
+- Setup commands (people, categories, settings) are admin only.
+- Schemas use `probatio`, like HA core.
+
 ## Rules
 
 - No npm and no PyPI packages.

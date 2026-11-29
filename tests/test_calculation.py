@@ -138,6 +138,14 @@ class DividerTests(unittest.TestCase):
         self.assertEqual(person.remaining, D("956.67"))
 
 
+class SerializationTests(unittest.TestCase):
+    def test_result_uses_strings_for_amounts(self) -> None:
+        data = calculate_budget(sheet_budget().build()).to_dict()
+        self.assertEqual(data["buffer"], "50.00")
+        self.assertEqual(data["people"][0]["remaining"], "1478.18")
+        self.assertFalse(data["equal_split"])
+
+
 class EmptyBudgetTests(unittest.TestCase):
     def test_no_people(self) -> None:
         result = calculate_budget(BudgetBuilder().build())

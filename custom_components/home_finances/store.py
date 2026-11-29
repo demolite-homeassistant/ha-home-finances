@@ -8,25 +8,26 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.storage import Store
 
 from .const import STORAGE_KEY, STORAGE_VERSION
+from .core.models import Budget
 
 
 class FinancesStore:
     def __init__(self, hass: HomeAssistant) -> None:
         self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, STORAGE_KEY)
-        self._data: dict[str, Any] = {}
+        self._budget = Budget()
 
     @property
-    def data(self) -> dict[str, Any]:
-        return self._data
+    def budget(self) -> Budget:
+        return self._budget
 
     async def async_load(self) -> None:
         """
-        Load stored data or start empty.
+        Load the stored budget or start with an empty one.
         """
-        self._data = await self._store.async_load() or {}
+        self._budget = Budget.from_dict(await self._store.async_load() or {})
 
     async def async_save(self) -> None:
         """
-        Persist the current data.
+        Persist the current budget.
         """
-        await self._store.async_save(self._data)
+        await self._store.async_save(self._budget.to_dict())
