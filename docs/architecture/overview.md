@@ -12,6 +12,13 @@ Repository <-> Service <-> UI
 - **websocket_api.py**: commands for the panel. Checks permissions before calling services.
 - **Panel**: sidebar panel, plain JS web component, ES modules, HA theme CSS variables, no dependencies.
 
+## Money
+
+- Amounts use `Decimal` and are stored as strings in JSON.
+- Calculation uses exact values. Only final results are rounded to cents (half up).
+- Weighted amounts use the exact share and are rounded up to the rounding step.
+- Percentages and offsets use 2 decimals.
+
 ## Rules
 
 - No npm and no PyPI packages.

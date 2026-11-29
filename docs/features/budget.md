@@ -57,6 +57,7 @@ Admins manage these settings:
 
 - **Rounding step**: amount ≥ 0. Weighted amounts are rounded up to the next multiple. 0 means no rounding.
 - **Offset per person**: percentage. All offsets must add up to 0%. Offsets that push a percentage result below 0% or above 100% are rejected.
+- Income changes are always allowed. If they push a percentage result outside 0% to 100%, the overview shows a warning.
 - A person can only be removed when their offset is 0%.
 
 ## Calculation
