@@ -91,6 +91,15 @@ If total monthly is 0, shared spending is split equally and the panel shows a wa
 - Items of other people are read only.
 - A user not linked to a budget person can view, not edit.
 
+## Panel
+
+- Sidebar entry "Home Finances", icon `mdi:cash-multiple`, visible to all users.
+- Tabs: Overview, Items, Setup. Setup is visible to admins only.
+- Setup has three cards:
+  - People: name and picture from the HA person entity, add from a list of unused HA persons, remove with confirm dialog.
+  - Settings: rounding step and one offset per person, live offset sum, one Save button.
+  - Categories: item count per category, add, rename, delete with confirm dialog naming the affected items. The savings category has no delete button.
+
 ## Currency
 
 The currency comes from the HA settings. Amounts use 2 decimals.
