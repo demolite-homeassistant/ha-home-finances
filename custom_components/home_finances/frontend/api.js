@@ -57,6 +57,27 @@ export class HomeFinancesApi {
   }
 
   /**
+   * Create an item from the given payload.
+   */
+  createItem(payload) {
+    return this.#call("items/create", payload);
+  }
+
+  /**
+   * Replace the fields of an item.
+   */
+  updateItem(itemId, payload) {
+    return this.#call("items/update", { item_id: itemId, ...payload });
+  }
+
+  /**
+   * Delete an item.
+   */
+  deleteItem(itemId) {
+    return this.#call("items/delete", { item_id: itemId });
+  }
+
+  /**
    * Send one websocket command of this integration.
    */
   #call(command, payload = {}) {

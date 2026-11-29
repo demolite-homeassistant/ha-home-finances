@@ -95,6 +95,11 @@ If total monthly is 0, shared spending is split equally and the panel shows a wa
 
 - Sidebar entry "Home Finances", icon `mdi:cash-multiple`, visible to all users.
 - Tabs: Overview, Items, Setup. Setup is visible to admins only.
+- Items has one card per person (income and solo expenses) and one card for shared expenses.
+  - Columns: name, category, amount with divider, monthly amount, note.
+  - Sorted by monthly amount, highest first.
+  - Items the viewer may not edit have no buttons.
+  - New items: person preselected from the card, admins can change it. Divider defaults to monthly. Category must be chosen.
 - Setup has three cards:
   - People: name and picture from the HA person entity, add from a list of unused HA persons, remove with confirm dialog.
   - Settings: rounding step and one offset per person, live offset sum, one Save button.

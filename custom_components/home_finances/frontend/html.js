@@ -19,6 +19,13 @@ export function formatNumber(value, decimals = 2) {
 }
 
 /**
+ * Format an amount in the user's locale with the HA currency.
+ */
+export function formatMoney(value, currency) {
+  return Number(value).toLocaleString(undefined, { style: "currency", currency });
+}
+
+/**
  * Format a decimal string for an input field in the user's locale, without grouping.
  */
 export function formatPlain(value) {

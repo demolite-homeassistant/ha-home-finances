@@ -250,6 +250,14 @@ export const STYLES = `
   .error:empty {
     display: none;
   }
+  .group + .group {
+    margin-top: 24px;
+  }
+  .card-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+  }
   .person {
     display: flex;
     align-items: center;

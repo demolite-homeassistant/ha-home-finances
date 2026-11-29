@@ -1,6 +1,7 @@
 import { HomeFinancesApi } from "./api.js";
 import { openConfirmDialog, openFormDialog } from "./dialogs.js";
 import { escapeHtml, normalizeDecimal } from "./html.js";
+import { dialogTitle, itemFields, itemPayload, renderItemsTab } from "./items.js";
 import { availablePersonEntities, personInfo } from "./people.js";
 import { categoryUsage, offsetSum, personItemCount, renderOffsetSum, renderSetup } from "./setup.js";
 import { STYLES } from "./styles.js";
@@ -89,13 +90,16 @@ class HomeFinancesPanel extends HTMLElement {
    * Render the content of the active tab.
    */
   #renderActiveTab() {
-    const { budget, currency } = this.#data;
+    const { budget, currency, viewer } = this.#data;
     if (this.#activeTab === "setup") {
       return renderSetup(budget, this.#hass.states, currency);
     }
     if (budget.people.length === 0) {
-      const hint = this.#data.viewer.is_admin ? " Add people in Setup." : "";
+      const hint = viewer.is_admin ? " Add people in Setup." : "";
       return `<div class="card narrow empty">No people yet.${hint}</div>`;
+    }
+    if (this.#activeTab === "items") {
+      return renderItemsTab({ budget, viewer, currency, states: this.#hass.states });
     }
     return `<div class="card narrow empty">This page is added in a later version.</div>`;
   }
@@ -115,6 +119,9 @@ class HomeFinancesPanel extends HTMLElement {
       "add-category": () => this.#addCategory(),
       "rename-category": () => this.#renameCategory(target.dataset.id),
       "delete-category": () => this.#deleteCategory(target.dataset.id),
+      "add-item": () => this.#addItem(target.dataset.type, target.dataset.person || null),
+      "edit-item": () => this.#editItem(target.dataset.id),
+      "delete-item": () => this.#deleteItem(target.dataset.id),
     };
     actions[target.dataset.action]?.();
   }
@@ -232,6 +239,47 @@ class HomeFinancesPanel extends HTMLElement {
       message: `Delete ${category.name}? ${count} items will be left without a category.`,
       confirmLabel: "Delete",
       onConfirm: () => this.#api.deleteCategory(categoryId),
+    });
+  }
+
+  /**
+   * Ask for the fields of a new item of the type and create it.
+   */
+  async #addItem(itemType, personId) {
+    const { budget, viewer } = this.#data;
+    await this.#openAndReload({
+      title: dialogTitle(itemType, false),
+      fields: itemFields({ budget, viewer, states: this.#hass.states, itemType, personId }),
+      submitLabel: "Add",
+      onSubmit: (values) => this.#api.createItem(itemPayload(values, { itemType, personId })),
+    });
+  }
+
+  /**
+   * Ask for the changed fields of an item and save them.
+   */
+  async #editItem(itemId) {
+    const { budget, viewer } = this.#data;
+    const item = budget.items.find((entry) => entry.id === itemId);
+    const context = { itemType: item.type, personId: item.person_id };
+    await this.#openAndReload({
+      title: dialogTitle(item.type, true),
+      fields: itemFields({ budget, viewer, states: this.#hass.states, item, ...context }),
+      submitLabel: "Save",
+      onSubmit: (values) => this.#api.updateItem(itemId, itemPayload(values, context)),
+    });
+  }
+
+  /**
+   * Confirm and delete an item.
+   */
+  async #deleteItem(itemId) {
+    const item = this.#data.budget.items.find((entry) => entry.id === itemId);
+    await this.#confirmAndReload({
+      title: "Delete item",
+      message: `Delete ${item.name}?`,
+      confirmLabel: "Delete",
+      onConfirm: () => this.#api.deleteItem(itemId),
     });
   }
 
