@@ -1,0 +1,20 @@
+{
+  "domain": "home_finances",
+  "name": "Home Finances",
+  "codeowners": [
+    "@d3molite"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom"
+  ],
+  "documentation": "https://github.com/demolite-homeassistant/ha-home-finances",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/demolite-homeassistant/ha-home-finances/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}
